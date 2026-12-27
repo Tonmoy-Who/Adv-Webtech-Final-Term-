@@ -2,6 +2,9 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import Navbar from "./custom_components/Navbar";
+/*suspense is used to wrap the Navbar component to handle loading states
+nestjs er version error*/
+import { Suspense } from "react";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -24,9 +27,12 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="en"
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col">
-        <Navbar></Navbar>
-        {children}</body>
+    <body className="min-h-full flex flex-col">
+    <Suspense fallback={<div>Loading...</div>}>
+      <Navbar />
+    </Suspense>
+    {children}
+  </body>
     </html>
   );
 }
