@@ -1,6 +1,6 @@
 import { Product } from "../types/product"
-
-const date = "2026-01-01T00:00:00.000Z"
+//used to hardcoded data for products
+//const date = "2026-01-01T00:00:00.000Z"
 
 export const products: Product[] = [
     { id: 1, 
@@ -10,8 +10,8 @@ export const products: Product[] = [
       stock: 10, 
       category: "Electronics", 
       isActive: true, 
-      createdAt: date, 
-      updatedAt: date },
+      createdAt: new Date().toISOString(), 
+      updatedAt: new Date().toISOString() },
 
     { id: 2, 
       name: "Mouse", 
@@ -20,8 +20,8 @@ export const products: Product[] = [
       stock: 50, 
       category: "Electronics", 
       isActive: true, 
-      createdAt: date, 
-      updatedAt: date },
+      createdAt: new Date().toISOString(), 
+      updatedAt: new Date().toISOString() },
 
     { id: 3, 
       name: "Chair", 
@@ -30,8 +30,8 @@ export const products: Product[] = [
       stock: 15, 
       category: "Furniture", 
       isActive: true, 
-      createdAt: date, 
-      updatedAt: date },
+      createdAt: new Date().toISOString(), 
+      updatedAt: new Date().toISOString() },
     { id: 4, 
       name: "Table", 
       description: null, 
@@ -39,8 +39,8 @@ export const products: Product[] = [
       stock: 8, 
       category: "Furniture", 
       isActive: true, 
-      createdAt: date, 
-      updatedAt: date },
+      createdAt: new Date().toISOString(), 
+      updatedAt: new Date().toISOString() },
     { id: 5, 
       name: "Notebook", 
       description: "200 page notebook", 
@@ -48,8 +48,8 @@ export const products: Product[] = [
       stock: 200, 
       category: "Stationery", 
       isActive: true, 
-      createdAt: date, 
-      updatedAt: date },
+      createdAt: new Date().toISOString(), 
+      updatedAt: new Date().toISOString() },
     { id: 6, 
       name: "Pen", 
       description: "Blue ball pen", 
@@ -57,6 +57,6 @@ export const products: Product[] = [
       stock: 0, 
       category: "Stationery", 
       isActive: false, 
-      createdAt: date, 
-      updatedAt: date }
+      createdAt: new Date().toISOString(), 
+      updatedAt: new Date().toISOString() }
 ]
