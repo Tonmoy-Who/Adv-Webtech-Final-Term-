@@ -1,16 +1,16 @@
+import { useContext } from 'react'
+import { StudentContext } from './StudentContext.tsx'
+
 export type sortType = "default" | "name" | "gpa"
 
-interface SortProps {
-    sort: sortType,
-    onSort: (value: sortType) => void
-}
+export default function SortControls() {
+    const { sort, setSort } = useContext(StudentContext)
 
-export default function SortControls({ sort, onSort }: SortProps) {
     return (
         <div className="sort">
-            <button className={sort === "name" ? "active" : ""} onClick={() => onSort("name")}>Name (A-Z)</button>
-            <button className={sort === "gpa" ? "active" : ""} onClick={() => onSort("gpa")}>GPA (High to Low)</button>
-            <button className={sort === "default" ? "active" : ""} onClick={() => onSort("default")}>Default</button>
+            <button className={sort === "name" ? "active" : ""} onClick={() => setSort("name")}>Name (A-Z)</button>
+            <button className={sort === "gpa" ? "active" : ""} onClick={() => setSort("gpa")}>GPA (High to Low)</button>
+            <button className={sort === "default" ? "active" : ""} onClick={() => setSort("default")}>Default</button>
         </div>
     )
 }
