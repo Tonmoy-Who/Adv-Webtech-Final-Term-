@@ -32,7 +32,7 @@ export default function StudentCard({ name, id, avatar, gpa, credits, major, cou
             </div>
             <div className="card-actions">
                 <button className={fav ? "active" : ""} onClick={() => toggleFavorite(id)}>
-                    {fav ? "★ Favorited" : "☆ Favorite"}
+                    {fav ? " Favorited" : " Favorite"}
                 </button>
                 <button onClick={() => removeStudent(id)}>Remove Student</button>
             </div>
