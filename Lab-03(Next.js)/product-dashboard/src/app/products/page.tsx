@@ -23,8 +23,8 @@ export default function Products() {
                 const url = (search.trim().length > 0)
                     ? (`http://localhost:4000/products/search?keyword=${encodeURIComponent(search)}`)
                     : ("http://localhost:4000/products")
-                const response = await axios.get<Product[]>(url)
-                setProducts([...response.data].sort((a, b) => b.createdAt.localeCompare(a.createdAt)))
+                const response = await axios.get<{ message: string; count: number; data: Product[] }>(url)
+                setProducts([...response.data.data].sort((a, b) => b.createdAt.localeCompare(a.createdAt)))
                 setErrorMsg("")
             }
             catch (error) {

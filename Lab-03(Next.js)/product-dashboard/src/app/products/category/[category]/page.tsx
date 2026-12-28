@@ -1,14 +1,21 @@
 "use client"
 import axios from "axios"
 import { useParams } from "next/navigation"
-import { useEffect, useState } from "react"
+import { Suspense, useEffect, useState } from "react"
 import ErrorBox from "../../../custom_components/ErrorBox"
 import ProductList from "../../../custom_components/ProductList"
 import Skeleton from "../../../custom_components/Skeleton"
 import { Product } from "../../../types/product"
 
 export default function CategoryPage() {
+    return (
+        <Suspense fallback={<Skeleton></Skeleton>}>
+            <CategoryContent />
+        </Suspense>
+    )
+}
 
+function CategoryContent() {
     const { category } = useParams<{ category: string }>()
     const name = decodeURIComponent(category)
 
@@ -19,8 +26,8 @@ export default function CategoryPage() {
     useEffect(() => {
         async function loadData() {
             try {
-                const response = await axios.get<Product[]>(`http://localhost:4000/products/category/${encodeURIComponent(name)}`)
-                setProducts(response.data)
+                const response = await axios.get<{ message: string; count: number; data: Product[] }>(`http://localhost:4000/products/category/${encodeURIComponent(name)}`)
+                setProducts(response.data.data)
             }
             catch (error) {
                 if (axios.isAxiosError(error)) {
