@@ -1,6 +1,8 @@
 "use client"
 import axios from "axios"
 import { useState } from "react"
+import Button from "./Button"
+import ErrorBox from "./ErrorBox"
 
 export default function ToggleButton({ id, onDone }: { id: number, onDone: () => void }) {
 
@@ -21,8 +23,8 @@ export default function ToggleButton({ id, onDone }: { id: number, onDone: () =>
 
     return (
         <>
-            <button className="border px-2 m-1" onClick={toggleData}>Toggle Active</button>
-            <span className="text-red-500">{errorMsg}</span>
+            <Button text="Toggle Active" variant="secondary" onClick={toggleData}></Button>
+            <ErrorBox message={errorMsg}></ErrorBox>
         </>
     )
 }
