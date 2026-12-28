@@ -1,9 +1,10 @@
 interface HeaderProps {
     title: string,
-    tagline: string
+    tagline: string,
+    favoriteCount: number
 }
 
-export default function DashboardHeader({ title, tagline }: HeaderProps) {
+export default function DashboardHeader({ title, tagline, favoriteCount }: HeaderProps) {
     return (
         <header className="header">
             <div className="header-content">
@@ -13,6 +14,7 @@ export default function DashboardHeader({ title, tagline }: HeaderProps) {
             <nav aria-label="Main navigation">
                 <a href="#overview">Overview</a>
                 <a href="#students">Students</a>
+                <span> Favorites: {favoriteCount}</span>
             </nav>
         </header>
     )
