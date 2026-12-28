@@ -1,13 +1,13 @@
-import type { studentObj } from './data'
+import { useContext } from 'react'
+import type { studentObj } from './data.ts'
+import { StudentContext } from './StudentContext.tsx'
 import CourseTag from './CourseTag.tsx'
 import StatBadge from './StatBadge.tsx'
 
-interface StudentCardProps extends studentObj {
-    isFavorite: boolean,
-    onToggle: (id: string) => void
-}
+export default function StudentCard({ name, id, avatar, gpa, credits, major, courses }: studentObj) {
+    const { favorites, toggleFavorite, removeStudent } = useContext(StudentContext)
+    const fav = favorites.includes(id)
 
-export default function StudentCard({ name, id, avatar, gpa, credits, major, courses, isFavorite, onToggle }: StudentCardProps) {
     return (
         <div className="student-card">
             <div className="student-identity">
@@ -31,9 +31,10 @@ export default function StudentCard({ name, id, avatar, gpa, credits, major, cou
                 ))}
             </div>
             <div className="card-actions">
-                <button className={isFavorite ? "active" : ""} onClick={() => onToggle(id)}>
-                    {isFavorite ? " Favorited" : "Favorite"}
+                <button className={fav ? "active" : ""} onClick={() => toggleFavorite(id)}>
+                    {fav ? "★ Favorited" : "☆ Favorite"}
                 </button>
+                <button onClick={() => removeStudent(id)}>Remove Student</button>
             </div>
         </div>
     )
