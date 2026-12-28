@@ -1,12 +1,19 @@
 "use client"
 import axios from "axios"
 import { useParams, useRouter } from "next/navigation"
-import { useEffect, useState } from "react"
+import { Suspense, useEffect, useState } from "react"
 import ProductForm, { FormValues } from "../../../custom_components/ProductForm"
 import { Product } from "../../../types/product"
 
 export default function EditProduct() {
+    return (
+        <Suspense fallback={<p className="p-4">Loading product...</p>}>
+            <EditProductContent />
+        </Suspense>
+    )
+}
 
+function EditProductContent() {
     const { id } = useParams<{ id: string }>()
     const router = useRouter()
     let [product, setProduct] = useState<Product | null>(null)

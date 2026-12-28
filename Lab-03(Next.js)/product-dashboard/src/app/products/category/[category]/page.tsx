@@ -1,12 +1,19 @@
 "use client"
 import axios from "axios"
 import { useParams } from "next/navigation"
-import { useEffect, useState } from "react"
+import { Suspense, useEffect, useState } from "react"
 import ProductList from "../../../custom_components/ProductList"
 import { Product } from "../../../types/product"
 
 export default function CategoryPage() {
+    return (
+        <Suspense fallback={<p className="p-4">Loading category...</p>}>
+            <CategoryContent />
+        </Suspense>
+    )
+}
 
+function CategoryContent() {
     const { category } = useParams<{ category: string }>()
     const name = decodeURIComponent(category)
 

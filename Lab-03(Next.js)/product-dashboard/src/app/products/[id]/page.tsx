@@ -2,13 +2,20 @@
 import axios from "axios"
 import Link from "next/link"
 import { useParams } from "next/navigation"
-import { useEffect, useState } from "react"
+import { Suspense, useEffect, useState } from "react"
 import PriceStockForm from "../../custom_components/PriceStockForm"
 import ToggleButton from "../../custom_components/ToggleButton"
 import { Product } from "../../types/product"
 
 export default function ProductDetails() {
+    return (
+        <Suspense fallback={<p className="p-4">Loading...</p>}>
+            <ProductDetailsContent />
+        </Suspense>
+    )
+}
 
+function ProductDetailsContent() {
     const { id } = useParams<{ id: string }>()
     let [product, setProduct] = useState<Product | null>(null)
     let [errorMsg, setErrorMsg] = useState<string>("")
