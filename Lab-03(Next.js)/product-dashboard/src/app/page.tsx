@@ -12,8 +12,8 @@ export default function Home() {
     useEffect(() => {
         async function loadData() {
             try {
-                const response = await axios.get<Product[]>("http://localhost:4000/products")
-                setProducts(response.data)
+                const response = await axios.get<{ message: string; count: number; data: Product[] }>("http://localhost:4000/products")
+                setProducts(response.data.data)
             }
             catch (error) {
                 if (axios.isAxiosError(error)) {

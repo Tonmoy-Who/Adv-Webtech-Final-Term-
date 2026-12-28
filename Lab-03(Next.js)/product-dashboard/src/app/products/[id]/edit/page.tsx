@@ -2,12 +2,14 @@
 import axios from "axios"
 import { useParams, useRouter } from "next/navigation"
 import { Suspense, useEffect, useState } from "react"
+import ErrorBox from "../../../custom_components/ErrorBox"
 import ProductForm, { FormValues } from "../../../custom_components/ProductForm"
+import Skeleton from "../../../custom_components/Skeleton"
 import { Product } from "../../../types/product"
 
 export default function EditProduct() {
     return (
-        <Suspense fallback={<p className="p-4">Loading product...</p>}>
+        <Suspense fallback={<Skeleton></Skeleton>}>
             <EditProductContent />
         </Suspense>
     )
@@ -16,14 +18,14 @@ export default function EditProduct() {
 function EditProductContent() {
     const { id } = useParams<{ id: string }>()
     const router = useRouter()
-    let [product, setProduct] = useState<Product | null>(null)
-    let [errorMsg, setErrorMsg] = useState<string>("")
+    const [product, setProduct] = useState<Product | null>(null)
+    const [errorMsg, setErrorMsg] = useState<string>("")
 
     useEffect(() => {
         async function loadData() {
             try {
-                let response = await axios.get<Product & { data?: Product }>(`http://localhost:4000/products/${id}`)
-                setProduct(response.data.data ?? response.data)
+                const response = await axios.get<Product>(`http://localhost:4000/products/${id}`)
+                setProduct(response.data)
             }
             catch (error) {
                 if (axios.isAxiosError(error)) {
@@ -35,7 +37,7 @@ function EditProductContent() {
         loadData()
     }, [id])
 
-    let submitData = async (data: FormValues) => {
+    const submitData = async (data: FormValues) => {
         try {
             await axios.put(`http://localhost:4000/products/${id}`, {
                 ...data,
@@ -51,21 +53,18 @@ function EditProductContent() {
         }
     }
 
+    if (!product) {
+        return (errorMsg) ? (<ErrorBox message={errorMsg}></ErrorBox>) : (<Skeleton></Skeleton>)
+    }
+
     return (
-        <>
-            <p className="text-red-500">{errorMsg}</p>
-            {
-                (product) ? (
-                    <ProductForm submitData={submitData} values={{
-                        name: product.name,
-                        description: (product.description) ? (product.description) : (""),
-                        price: String(product.price),
-                        stock: String(product.stock),
-                        category: product.category,
-                        isActive: product.isActive
-                    }}></ProductForm>
-                ) : (<p></p>)
-            }
-        </>
+        <ProductForm errorMsg={errorMsg} submitData={submitData} values={{
+            name: product.name,
+            description: (product.description) ? (product.description) : (""),
+            price: String(product.price),
+            stock: String(product.stock),
+            category: product.category,
+            isActive: product.isActive
+        }}></ProductForm>
     )
 }
