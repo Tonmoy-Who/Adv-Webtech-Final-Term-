@@ -9,6 +9,12 @@
   --card-radius: 10px;
   --title-size: 20px;
 }
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-brand: #2563eb;
+  --color-brand-dark: #1e40af;
+}
 
 @theme inline {
   --color-background: var(--background);
