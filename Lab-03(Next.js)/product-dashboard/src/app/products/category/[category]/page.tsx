@@ -1,31 +1,26 @@
 "use client"
 import axios from "axios"
 import { useParams } from "next/navigation"
-import { Suspense, useEffect, useState } from "react"
+import { useEffect, useState } from "react"
+import ErrorBox from "../../../custom_components/ErrorBox"
 import ProductList from "../../../custom_components/ProductList"
+import Skeleton from "../../../custom_components/Skeleton"
 import { Product } from "../../../types/product"
 
 export default function CategoryPage() {
-    return (
-        <Suspense fallback={<p className="p-4">Loading category...</p>}>
-            <CategoryContent />
-        </Suspense>
-    )
-}
 
-function CategoryContent() {
     const { category } = useParams<{ category: string }>()
     const name = decodeURIComponent(category)
 
-    let [products, setProducts] = useState<Product[]>([])
-    let [loadState, setLoadState] = useState<boolean>(true)
-    let [errorMsg, setErrorMsg] = useState<string>("")
+    const [products, setProducts] = useState<Product[]>([])
+    const [loadState, setLoadState] = useState<boolean>(true)
+    const [errorMsg, setErrorMsg] = useState<string>("")
 
     useEffect(() => {
         async function loadData() {
             try {
-                let response = await axios.get<{ data: Product[] }>(`http://localhost:4000/products/category/${encodeURIComponent(name)}`)
-                setProducts(response.data.data)
+                const response = await axios.get<Product[]>(`http://localhost:4000/products/category/${encodeURIComponent(name)}`)
+                setProducts(response.data)
             }
             catch (error) {
                 if (axios.isAxiosError(error)) {
@@ -40,10 +35,10 @@ function CategoryContent() {
 
     return (
         <>
-            <h1>{name}</h1>
+            <h1 className="text-2xl font-bold mb-4">{name}</h1>
             {
-                (loadState) ? (<p>Loading...</p>)
-                    : (errorMsg) ? (<p className="text-red-500">{errorMsg}</p>)
+                (loadState) ? (<Skeleton></Skeleton>)
+                    : (errorMsg) ? (<ErrorBox message={errorMsg}></ErrorBox>)
                         : (<ProductList products={products} setProducts={setProducts}></ProductList>)
             }
         </>
