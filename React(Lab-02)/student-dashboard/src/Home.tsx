@@ -1,7 +1,7 @@
 import DashboardHeader from './DashboardHeader.tsx'
 import StatBadge from './StatBadge.tsx'
 import StudentCard from './StudentCard.tsx'
-
+import SearchBar from './SearchBar.tsx'
 export type studentObj = {
     name: string,
     id: string,
