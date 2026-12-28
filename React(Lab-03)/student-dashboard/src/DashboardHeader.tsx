@@ -20,7 +20,7 @@ export default function DashboardHeader({ title, tagline }: HeaderProps) {
             <nav aria-label="Main navigation">
                 <a href="#overview">Overview</a>
                 <a href="#students">Students</a>
-                <span>★ Favorites: {favorites.length}</span>
+                <span>Favorites: {favorites.length}</span>
                 <button onClick={toggleTheme}>{theme === "light" ? "Dark Mode" : "Light Mode"}</button>
             </nav>
         </header>
