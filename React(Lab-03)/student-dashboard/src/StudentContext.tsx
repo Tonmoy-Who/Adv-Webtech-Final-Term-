@@ -1,6 +1,6 @@
 import { createContext, useEffect, useState } from 'react'
 import type { ReactNode } from 'react'
-import { studentArr, type studentObj } from './data.ts'
+import { studentArr, type studentObj } from './data.tsx'
 import type { sortType } from './SortControls.tsx'
 
 interface StudentContextType {
