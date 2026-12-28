@@ -1,29 +1,14 @@
-import { useEffect, useState } from 'react'
+import { useContext, useEffect } from 'react'
 import DashboardHeader from './DashboardHeader.tsx'
 import StatBadge from './StatBadge.tsx'
 import StudentCard from './StudentCard.tsx'
 import SearchBar from './SearchBar.tsx'
-import SortControls, { type sortType } from './SortControls.tsx'
-import { studentArr, type studentObj } from './data'
+import SortControls from './SortControls.tsx'
+import AddStudentForm from './AddStudentForm.tsx'
+import { StudentContext } from './StudentContext.tsx'
 
-interface HomeProps {
-    favorites: string[],
-    onToggleFavorite: (id: string) => void
-}
-
-export default function Home({ favorites, onToggleFavorite }: HomeProps) {
-    const [students, setStudents] = useState<studentObj[]>([])
-    const [loading, setLoading] = useState<boolean>(true)
-    const [query, setQuery] = useState<string>("")
-    const [sort, setSort] = useState<sortType>("default")
-
-    useEffect(() => {
-        const timer = setTimeout(() => {
-            setStudents(studentArr)
-            setLoading(false)
-        }, 1500)
-        return () => clearTimeout(timer)
-    }, [])
+export default function Home() {
+    const { students, loading, query, sort } = useContext(StudentContext)
 
     const text = query.toLowerCase()
     const shown = students.filter((s) =>
@@ -38,7 +23,7 @@ export default function Home({ favorites, onToggleFavorite }: HomeProps) {
 
     return (
         <div className="dashboard">
-            <DashboardHeader title="Student Dashboard" tagline="Grades and courses in one place" favoriteCount={favorites.length}></DashboardHeader>
+            <DashboardHeader title="Student Dashboard" tagline="Grades and courses in one place"></DashboardHeader>
             <main className="dashboard-main">
                 <section id="overview" className="overview-section">
                     <div className="section-heading">
@@ -48,17 +33,16 @@ export default function Home({ favorites, onToggleFavorite }: HomeProps) {
                         <StatBadge label="Students" value={students.length}></StatBadge>
                     </div>
                 </section>
+                <AddStudentForm></AddStudentForm>
                 <section id="students" className="students-section">
                     <div className="section-heading student-list-heading">
                         <h2>Students</h2>
                     </div>
-                    <SearchBar query={query} onSearch={setQuery}></SearchBar>
-                    <SortControls sort={sort} onSort={setSort}></SortControls>
+                    <SearchBar></SearchBar>
+                    <SortControls></SortControls>
                     {loading ? (<div className="spinner"></div>) : (
                         <div className="grid">
-                            {shown.map((s) => (
-                                <StudentCard key={s.id} {...s} isFavorite={favorites.includes(s.id)} onToggle={onToggleFavorite}></StudentCard>
-                            ))}
+                            {shown.map((s) => (<StudentCard key={s.id} {...s}></StudentCard>))}
                         </div>
                     )}
                 </section>

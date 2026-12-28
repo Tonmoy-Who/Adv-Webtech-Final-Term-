@@ -1,5 +1,5 @@
 import { useContext } from 'react'
-import type { studentObj } from './data.ts'
+import type { studentObj } from './data.tsx'
 import { StudentContext } from './StudentContext.tsx'
 import CourseTag from './CourseTag.tsx'
 import StatBadge from './StatBadge.tsx'
