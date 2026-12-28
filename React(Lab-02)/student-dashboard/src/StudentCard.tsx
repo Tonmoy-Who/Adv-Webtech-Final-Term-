@@ -1,8 +1,13 @@
-import type { studentObj } from './Home.tsx'
+import type { studentObj } from './data'
 import CourseTag from './CourseTag.tsx'
 import StatBadge from './StatBadge.tsx'
 
-export default function StudentCard({ name, id, avatar, gpa, credits, major, courses }: studentObj) {
+interface StudentCardProps extends studentObj {
+    isFavorite: boolean,
+    onToggle: (id: string) => void
+}
+
+export default function StudentCard({ name, id, avatar, gpa, credits, major, courses, isFavorite, onToggle }: StudentCardProps) {
     return (
         <div className="student-card">
             <div className="student-identity">
@@ -24,6 +29,11 @@ export default function StudentCard({ name, id, avatar, gpa, credits, major, cou
                 {courses.map((c, index) => (
                     <CourseTag key={index} courseName={c.courseName} color={c.color}></CourseTag>
                 ))}
+            </div>
+            <div className="card-actions">
+                <button className={isFavorite ? "active" : ""} onClick={() => onToggle(id)}>
+                    {isFavorite ? " Favorited" : "Favorite"}
+                </button>
             </div>
         </div>
     )
